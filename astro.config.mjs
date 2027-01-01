@@ -60,6 +60,7 @@ export default defineConfig({
               items: [
                 { label: 'Overview', link: '/docs/reference/' },
                 { label: 'Supported versions', link: '/docs/reference/supported-versions/' },
+                { label: 'WebAssembly', link: '/docs/reference/webassembly/' },
               ],
             },
           ],
