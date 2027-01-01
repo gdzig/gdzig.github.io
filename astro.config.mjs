@@ -54,7 +54,14 @@ export default defineConfig({
                 },
               ],
             },
-            { label: 'Reference', link: '/docs/reference/' },
+            {
+              label: 'Reference',
+              collapsed: false,
+              items: [
+                { label: 'Overview', link: '/docs/reference/' },
+                { label: 'Supported versions', link: '/docs/reference/supported-versions/' },
+              ],
+            },
           ],
         },
       ],
