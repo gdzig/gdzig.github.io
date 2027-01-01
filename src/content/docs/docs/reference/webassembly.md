@@ -1,6 +1,6 @@
 ---
 title: WebAssembly
-description: How to build GDZig extensions for Godot web exports, with or without threads.
+description: How to build GDZig extensions for WebAssembly.
 ---
 
 GDZig builds extensions for Godot's web exports with the `wasm32-emscripten` target:
@@ -9,7 +9,7 @@ GDZig builds extensions for Godot's web exports with the `wasm32-emscripten` tar
 zig build -Dtarget=wasm32-emscripten
 ```
 
-The build downloads the Emscripten SDK the first time. It writes a `.wasm` library instead of a `.dylib`, `.so` or `.dll`.
+The Emscripten SDK will download automatically on first build. The build output is a `.wasm` library.
 
 ## Single-threaded builds
 
@@ -20,7 +20,7 @@ Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp
 ```
 
-Some hosts cannot send those headers. For them, export without thread support and build the extension single-threaded. Set `single_threaded` on your extension module in `build.zig`:
+If your host cannot be configured to send those headers, export without thread support by configuring `.single_threaded = true` on your extension's `createModule` call in `build.zig`:
 
 ```zig
 const mod = b.createModule(.{
@@ -34,8 +34,4 @@ const mod = b.createModule(.{
 });
 ```
 
-A threaded web build also needs the `atomics` and `bulk_memory` CPU features. The [example `build.zig`](https://github.com/gdzig/gdzig/blob/master/example/build.zig) adds them, and has a `-Dsingle_threaded` option that switches between the two builds:
-
-```sh
-zig build -Dtarget=wasm32-emscripten -Dsingle_threaded
-```
+A threaded web build also needs the `atomics` and `bulk_memory` CPU features, such as in [this example `build.zig`](https://github.com/gdzig/gdzig/blob/master/example/build.zig).

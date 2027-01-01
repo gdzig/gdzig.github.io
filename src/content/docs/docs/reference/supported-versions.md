@@ -1,6 +1,6 @@
 ---
 title: Supported versions
-description: The Zig and Godot versions GDZig supports.
+description: GDZig's supported Godot and Zig versions.
 ---
 
 GDZig is under rapid development. Each release targets one exact Zig release and one Godot API.
