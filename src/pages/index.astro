@@ -2,8 +2,8 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ActionLink from '../components/marketing/ActionLink.astro';
 
-const godotVersion = '4.7.2';
-const zigVersion = '0.17.0';
+const godotVersion = '4.8';
+const zigVersion = '0.17.1';
 const exampleUrl = 'https://github.com/gdzig/gdzig/tree/master/example';
 const homeUrl = new URL('/', Astro.site!).href;
 
@@ -103,6 +103,7 @@ const docSections = [
       <p class="status-lede">
         GDZig is under rapid development while the project shapes the API for
         Godot <strong>{godotVersion}</strong> and Zig <strong>{zigVersion}</strong>.
+        Extensions also run on Godot 4.6 and 4.7.
       </p>
       <p class="status-emphasis">Use it today with care.</p>
       <p class="status-note">Expect bugs or missing features before a stable release.</p>

@@ -7,7 +7,7 @@ In this tutorial, we are going to walk through the process of creating a "Hello,
 
 ## Prerequisites
 
-To get started, you will need an existing Godot project. A brand [new project](https://docs.godotengine.org/en/stable/tutorials/editor/project_manager.html) will work fine. You will also need [Godot](https://godotengine.org/download) 4.4 or later and [Zig 0.16.0](https://ziglang.org/download/#release-0.16.0) installed and available on your PATH.
+To get started, you will need an existing Godot project. A brand [new project](https://docs.godotengine.org/en/stable/tutorials/editor/project_manager.html) will work fine. You will also need [Godot](https://godotengine.org/download) 4.8 and [Zig 0.17.1](https://ziglang.org/download/#release-0.17.1) installed and available on your PATH. GDZig builds against the Godot 4.8 API, and extensions also run on Godot 4.6 and 4.7.
 
 ## Scaffold the Zig package
 
@@ -203,7 +203,7 @@ Copy the following code into a new file called `hello_world.gdextension`:
 [configuration]
 
 entry_symbol = "hello_world_init"
-compatibility_minimum = "4.4.0"
+compatibility_minimum = "4.6.0"
 reloadable = true
 
 [libraries]
