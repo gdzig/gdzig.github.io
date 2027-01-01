@@ -33,4 +33,14 @@ By default, GDZig checks the running engine's version at startup. To do those ch
 zig build -Dgodot_compatibility_minimum=4.6
 ```
 
-This is a floor, not an exact version. Godot 4.6 and newer can load the extension, and older engines reject it when it starts. To use this option in your own project, forward it to the `gdzig` dependency as the [example `build.zig`](https://github.com/gdzig/gdzig/blob/master/example/build.zig) does.
+In your own project, you can specify the minimum version by forwarding it to the `gdzig` dependency:
+
+```zig
+const gdzig_dep = b.dependency("gdzig", .{
+    .target = target,
+    .optimize = optimize,
+    .godot_compatibility_minimum = "4.6",
+});
+```
+
+Godot versions older than specified will refuse to initialize on startup. 
