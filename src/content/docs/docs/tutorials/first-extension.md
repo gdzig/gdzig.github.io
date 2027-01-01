@@ -42,11 +42,13 @@ The `build.zig.zon` file will now contain a `.gdzig` entry under `.dependencies`
 ```zig
 .dependencies = .{
     .gdzig = .{
-        .url = "git+https://github.com/gdzig/gdzig#894c8e196fa928122115137ade879ed2c68220b6",
-        .hash = "godot-0.0.0-dev-q0GYjhcYwQDEOPjSJpZjpTgwbzQzM7U5qnDrwsLnnz42",
+        .url = "git+https://github.com/gdzig/gdzig#fb13c2b3f4f95408059665e9d1ebf4b73e5ace71",
+        .hash = "godot-0.0.0-dev-q0GYjnNVywAT3nV9AUSI-bmQ4b4jugtEUd3XOkDudamk",
     },
 },
 ```
+
+Zig also saves the fetched packages in a new `zig-pkg` folder in your project. GDZig's own example project is in there, so Godot may warn that it found another `project.godot`. You can ignore that warning: Godot skips the folder.
 
 To keep things simple, we're going to replace the content in `build.zig` with the following:
 
@@ -252,7 +254,7 @@ Then add this block to the end of `src/hello_world.zig` above the import stateme
 
 ```zig
 test "godot version is 4.x" {
-    try std.testing.expectEqual(4, godot.version.major);
+    try std.testing.expectEqual(4, godot.engine_version.major);
 }
 ```
 
