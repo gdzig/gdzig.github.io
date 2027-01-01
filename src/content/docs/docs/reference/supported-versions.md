@@ -27,11 +27,7 @@ Set `compatibility_minimum` in your `.gdextension` file to the oldest Godot vers
 
 ### Compile-time minimum
 
-By default, GDZig checks the running engine's version at startup. To do those checks at compile time instead, pass a minimum Godot version to the build:
-
-```sh
-zig build -Dgodot_compatibility_minimum=4.6
-```
+By default, GDZig checks the running engine's version at startup. To do those checks at compile time instead, set a minimum Godot version in `build.zig`.
 
 In your own project, you can specify the minimum version by forwarding it to the `gdzig` dependency:
 
